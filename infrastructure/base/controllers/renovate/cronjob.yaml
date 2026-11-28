@@ -5,7 +5,8 @@ metadata:
   name: renovate
   namespace: renovate
 spec:
-  schedule: "@hourly"
+  schedule: "0 */4 * * *"
+  timeZone: America/Argentina/Buenos_Aires
   successfulJobsHistoryLimit: 2
   failedJobsHistoryLimit: 2
   concurrencyPolicy: Forbid

@@ -4,7 +4,7 @@
   "separateMajorMinor": true,
   "separateMinorPatch": false,
   "internalChecksFilter": "strict",
-  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
   "extends": ["config:recommended", "abandonments:recommended"],
   "kubernetes": {
     "managerFilePatterns": [
@@ -20,6 +20,13 @@
     {
       "matchUpdateTypes": ["patch", "minor"],
       "minimumReleaseAge": "1 day"
+    },
+    {
+      "matchRegistryUrls": [
+        "https://ghcr.io",
+        "https://github.com"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "matchManagers": ["dockerfile", "docker-compose"],

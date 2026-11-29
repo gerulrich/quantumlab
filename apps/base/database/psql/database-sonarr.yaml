@@ -1,0 +1,23 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-sonarr
+  namespace: database
+spec:
+  name: sonarr
+  owner: sonarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-sonarr-log
+  namespace: database
+spec:
+  name: sonarr_log
+  owner: sonarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain

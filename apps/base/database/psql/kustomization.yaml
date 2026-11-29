@@ -4,7 +4,13 @@ kind: Kustomization
 resources:
   - secrets-pocketid.yaml
   - secrets-seerr.yaml
+  - secrets-radarr.yaml
+  - secrets-sonarr.yaml
+  - secrets-prowlarr.yaml
   - object-storage.yaml
   - cluster-production.yaml
   - database-seerr.yaml
+  - database-radarr.yaml
+  - database-sonarr.yaml
+  - database-prowlarr.yaml
   - scheduled-backup.yaml

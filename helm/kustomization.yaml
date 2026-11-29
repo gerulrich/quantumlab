@@ -6,6 +6,5 @@ resources:
   - cert-manager
   - tailscale-operator
   - longhorn
-  - postgres-operator
   - cloudnative-pg
   - reflector

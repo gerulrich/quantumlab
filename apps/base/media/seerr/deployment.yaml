@@ -31,18 +31,18 @@ spec:
             - name: DB_TYPE
               value: postgres
             - name: DB_HOST
-              value: psql-cluster.database.svc.cluster.local
+              value: postgres-production-rw.database.svc.cluster.local:5432
             - name: DB_PORT
               value: "5432"
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.seerr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: seerr-credentials
                   key: username
             - name: DB_PASS
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.seerr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: seerr-credentials
                   key: password
             - name: DB_NAME
               value: seerr

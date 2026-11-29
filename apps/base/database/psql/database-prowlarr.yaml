@@ -1,0 +1,23 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-prowlarr
+  namespace: database
+spec:
+  name: prowlarr
+  owner: prowlarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-prowlarr-log
+  namespace: database
+spec:
+  name: prowlarr_log
+  owner: prowlarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain

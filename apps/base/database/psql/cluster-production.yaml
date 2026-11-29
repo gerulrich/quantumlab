@@ -49,6 +49,21 @@ spec:
         login: true
         passwordSecret:
           name: seerr-credentials
+      - name: radarr_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: radarr-credentials
+      - name: sonarr_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: sonarr-credentials
+      - name: prowlarr_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: prowlarr-credentials
 
   postgresql:
     parameters:

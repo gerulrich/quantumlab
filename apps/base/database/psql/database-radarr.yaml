@@ -1,0 +1,23 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-radarr
+  namespace: database
+spec:
+  name: radarr
+  owner: radarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-radarr-log
+  namespace: database
+spec:
+  name: radarr_log
+  owner: radarr_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain

@@ -30,7 +30,7 @@ spec:
             - name: PGID
               value: "0"
             - name: RADARR__POSTGRES__HOST
-              value: psql-cluster.database.svc.cluster.local
+              value: postgres-production-rw.database.svc.cluster.local
             - name: RADARR__POSTGRES__PORT
               value: "5432"
             - name: RADARR__POSTGRES__SSLMODE
@@ -38,12 +38,12 @@ spec:
             - name: RADARR__POSTGRES__USER
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.radarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: radarr-credentials
                   key: username
             - name: RADARR__POSTGRES__PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.radarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: radarr-credentials
                   key: password
             - name: RADARR__POSTGRES__MAINDB
               value: radarr

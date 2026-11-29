@@ -42,6 +42,14 @@ spec:
       secret:
         name: pocketid-credentials
 
+  managed:
+    roles:
+      - name: seerr_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: seerr-credentials
+
   postgresql:
     parameters:
       # Memory

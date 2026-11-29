@@ -30,7 +30,7 @@ spec:
             - name: PGID
               value: "0"
             - name: SONARR__POSTGRES__HOST
-              value: psql-cluster.database.svc.cluster.local
+              value: postgres-production-rw.database.svc.cluster.local
             - name: SONARR__POSTGRES__PORT
               value: "5432"
             - name: SONARR__POSTGRES__SSLMODE
@@ -38,12 +38,12 @@ spec:
             - name: SONARR__POSTGRES__USER
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.sonarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: sonarr-credentials
                   key: username
             - name: SONARR__POSTGRES__PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.sonarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: sonarr-credentials
                   key: password
             - name: SONARR__POSTGRES__MAINDB
               value: sonarr

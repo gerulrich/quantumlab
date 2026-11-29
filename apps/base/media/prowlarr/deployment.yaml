@@ -26,7 +26,7 @@ spec:
               containerPort: 9696
           env:
             - name: PROWLARR__POSTGRES__HOST
-              value: psql-cluster.database.svc.cluster.local
+              value: postgres-production-rw.database.svc.cluster.local
             - name: PROWLARR__POSTGRES__PORT
               value: "5432"
             - name: PROWLARR__POSTGRES__SSLMODE
@@ -34,12 +34,12 @@ spec:
             - name: PROWLARR__POSTGRES__USER
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.prowlarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: prowlarr-credentials
                   key: username
             - name: PROWLARR__POSTGRES__PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: arr-stack.prowlarr.psql-cluster.credentials.postgresql.acid.zalan.do
+                  name: prowlarr-credentials
                   key: password
             - name: PROWLARR__POSTGRES__MAINDB
               value: prowlarr

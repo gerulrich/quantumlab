@@ -64,6 +64,13 @@ spec:
         login: true
         passwordSecret:
           name: prowlarr-credentials
+      - name: pgadmin_readonly
+        ensure: present
+        login: true
+        inRoles:
+          - pg_read_all_data
+        passwordSecret:
+          name: pgadmin-database-credentials
 
   postgresql:
     parameters:

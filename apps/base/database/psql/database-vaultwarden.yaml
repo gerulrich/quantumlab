@@ -1,0 +1,12 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-production-vaultwarden
+  namespace: database
+spec:
+  name: vaultwarden
+  owner: vaultwarden_app
+  cluster:
+    name: postgres-production
+  databaseReclaimPolicy: retain

@@ -11,5 +11,6 @@ resources:
   - media
   - homepage
   - core
+  - vaultwarden
   # - n8n
   # - photoprism

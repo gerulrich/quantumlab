@@ -7,6 +7,7 @@ resources:
   - secrets-radarr.yaml
   - secrets-sonarr.yaml
   - secrets-prowlarr.yaml
+  - secrets-vaultwarden.yaml
   - secrets-pgadmin-readonly.yaml
   - object-storage.yaml
   - cluster-production.yaml
@@ -14,4 +15,5 @@ resources:
   - database-radarr.yaml
   - database-sonarr.yaml
   - database-prowlarr.yaml
+  - database-vaultwarden.yaml
   - scheduled-backup.yaml

@@ -64,6 +64,11 @@ spec:
         login: true
         passwordSecret:
           name: prowlarr-credentials
+      - name: vaultwarden_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: vaultwarden-credentials
       - name: pgadmin_readonly
         ensure: present
         login: true

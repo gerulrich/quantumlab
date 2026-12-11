@@ -9,6 +9,7 @@ resources:
   - secrets-prowlarr.yaml
   - secrets-vaultwarden.yaml
   - secrets-pgadmin-readonly.yaml
+  - secrets-barman-encryption.yaml
   - object-storage.yaml
   - cluster-production.yaml
   - database-seerr.yaml

@@ -18,6 +18,13 @@ spec:
       secretAccessKey:
         name: oci-bucket-secret
         key: AWS_SECRET_ACCESS_KEY
+    # Encryption configuration
+    encryption:
+      enabled: true
+      algorithm: "AES256"
+      encryptionKey:
+        name: barman-encryption-secret
+        key: encryption-key
     wal:
       compression: gzip
       maxParallel: 4

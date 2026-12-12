@@ -1,17 +1,18 @@
 ---
-# Encrypted StorageClass for sensitive data (Postgres with Vaultwarden)
-apiVersion: storage.k8s.io/v1
 kind: StorageClass
+apiVersion: storage.k8s.io/v1
 metadata:
   name: longhorn-encrypted
 provisioner: driver.longhorn.io
 allowVolumeExpansion: true
 parameters:
   numberOfReplicas: "2"
-  staleReplicaTimeout: "2880"
+  staleReplicaTimeout: "30"
+  fromBackup: ""
   encrypted: "true"
-  cipher: "aes-xts-plain64"
-  cryptoKey.secretName: "longhorn-crypto-passphrase"
-  cryptoKey.secretNamespace: "longhorn-system"
-reclaimPolicy: Retain
-volumeBindingMode: WaitForFirstConsumer
+  csi.storage.k8s.io/provisioner-secret-name: "longhorn-crypto"
+  csi.storage.k8s.io/provisioner-secret-namespace: "longhorn-system"
+  csi.storage.k8s.io/node-publish-secret-name: "longhorn-crypto"
+  csi.storage.k8s.io/node-publish-secret-namespace: "longhorn-system"
+  csi.storage.k8s.io/node-stage-secret-name: "longhorn-crypto"
+  csi.storage.k8s.io/node-stage-secret-namespace: "longhorn-system"

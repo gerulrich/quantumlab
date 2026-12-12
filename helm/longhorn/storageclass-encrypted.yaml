@@ -11,5 +11,7 @@ parameters:
   staleReplicaTimeout: "2880"
   encrypted: "true"
   cipher: "aes-xts-plain64"
+  cryptoKey.secretName: "longhorn-crypto-passphrase"
+  cryptoKey.secretNamespace: "longhorn-system"
 reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer

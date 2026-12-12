@@ -5,6 +5,7 @@ resources:
   - namespace.yaml
   - repository.yaml
   - secret.yaml
+  - secret-crypto-passphrase.yaml
   - release.yaml
   - recurring-jobs.yaml
   - storageclass-encrypted.yaml

@@ -17,7 +17,7 @@ terraform {
   required_providers {
     oci = {
       source  = "oracle/oci"
-      version = "~> 9.15.0"
+      version = "~> 9.16.0"
     }
     tailscale = {
       source  = "tailscale/tailscale"
@@ -29,7 +29,7 @@ terraform {
     }
     proxmox = {
       source  = "bpg/proxmox"
-      version = "0.125.1"
+      version = "0.125.2"
     }
     github = {
       source  = "integrations/github"

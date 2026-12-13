@@ -142,10 +142,11 @@ BIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$BIN_DIR/.." && pwd)"
 PATH="$BIN_DIR:$PATH"
 
-TARGET_NAMES="etcd"
+TARGET_NAMES="etcd postgres"
 target_config() {
 	case "$1" in
         etcd) echo "kube-system:talos-etcd-s3-keys:kube-system:oci-bucket-secret:infrastructure/base/controllers/etcd-backup/secrets.yaml:helm/longhorn/secret.yaml:homelab-backups:etcd:etcd.snapshot" ;;
+        postgres) echo "database:postgres-backup-s3-keys:database:oci-bucket-secret:apps/base/database/postgres-backup/secrets.yaml:helm/longhorn/secret.yaml:homelab-backups:postgres:postgres.dump" ;;
 		*) return 1 ;;
 	esac
 }
@@ -154,27 +155,39 @@ usage() {
 	echo "Usage: $(basename "$0") ls"
 	echo "       $(basename "$0") ls <target>"
 	echo "       $(basename "$0") cp <target> [destination] [--snapshot id] [--keys repo|cluster]"
+	echo "Targets: $TARGET_NAMES"
 	exit 1
 }
 
 load_keys_from_cluster() {
     local restic_namespace="$1" restic_secret="$2" bucket_namespace="$3" bucket_secret="$4"
-    export RESTIC_PASSWORD="$(kubectl -n "$restic_namespace" get secret "$restic_secret" -o jsonpath='{.data.resticKey}' | base64 --decode)"
-    export AWS_ENDPOINTS="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_ENDPOINTS}' | base64 --decode)"
-    export AWS_REGION="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_REGION}' | base64 --decode)"
-    export AWS_ACCESS_KEY_ID="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_ACCESS_KEY_ID}' | base64 --decode)"
-    export AWS_SECRET_ACCESS_KEY="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_SECRET_ACCESS_KEY}' | base64 --decode)"
+    RESTIC_PASSWORD="$(kubectl -n "$restic_namespace" get secret "$restic_secret" -o jsonpath='{.data.resticKey}' | base64 --decode)"
+    AWS_ENDPOINTS="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_ENDPOINTS}' | base64 --decode)"
+    AWS_REGION="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_REGION}' | base64 --decode)"
+    AWS_ACCESS_KEY_ID="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_ACCESS_KEY_ID}' | base64 --decode)"
+    AWS_SECRET_ACCESS_KEY="$(kubectl -n "$bucket_namespace" get secret "$bucket_secret" -o jsonpath='{.data.AWS_SECRET_ACCESS_KEY}' | base64 --decode)"
+    validate_keys
 }
 
 load_keys_from_repo() {
     local restic_secret_file="$REPO_ROOT/$1" bucket_secret_file="$REPO_ROOT/$2"
     [[ -f "$restic_secret_file" ]] || { echo "Secret file not found: $restic_secret_file" >&2; exit 1; }
     [[ -f "$bucket_secret_file" ]] || { echo "Secret file not found: $bucket_secret_file" >&2; exit 1; }
-    export RESTIC_PASSWORD="$(sops -d --extract '["stringData"]["resticKey"]' "$restic_secret_file")"
-    export AWS_ENDPOINTS="$(sops -d --extract '["stringData"]["AWS_ENDPOINTS"]' "$bucket_secret_file")"
-    export AWS_REGION="$(sops -d --extract '["stringData"]["AWS_REGION"]' "$bucket_secret_file")"
-    export AWS_ACCESS_KEY_ID="$(sops -d --extract '["stringData"]["AWS_ACCESS_KEY_ID"]' "$bucket_secret_file")"
-    export AWS_SECRET_ACCESS_KEY="$(sops -d --extract '["stringData"]["AWS_SECRET_ACCESS_KEY"]' "$bucket_secret_file")"
+    RESTIC_PASSWORD="$(sops -d --extract '["stringData"]["resticKey"]' "$restic_secret_file")"
+    AWS_ENDPOINTS="$(sops -d --extract '["stringData"]["AWS_ENDPOINTS"]' "$bucket_secret_file")"
+    AWS_REGION="$(sops -d --extract '["stringData"]["AWS_REGION"]' "$bucket_secret_file")"
+    AWS_ACCESS_KEY_ID="$(sops -d --extract '["stringData"]["AWS_ACCESS_KEY_ID"]' "$bucket_secret_file")"
+    AWS_SECRET_ACCESS_KEY="$(sops -d --extract '["stringData"]["AWS_SECRET_ACCESS_KEY"]' "$bucket_secret_file")"
+    validate_keys
+}
+
+validate_keys() {
+    : "${RESTIC_PASSWORD:?Missing backup credential: RESTIC_PASSWORD}"
+    : "${AWS_ENDPOINTS:?Missing backup credential: AWS_ENDPOINTS}"
+    : "${AWS_REGION:?Missing backup credential: AWS_REGION}"
+    : "${AWS_ACCESS_KEY_ID:?Missing backup credential: AWS_ACCESS_KEY_ID}"
+    : "${AWS_SECRET_ACCESS_KEY:?Missing backup credential: AWS_SECRET_ACCESS_KEY}"
+    export RESTIC_PASSWORD AWS_ENDPOINTS AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 }
 
 COMMAND="${1:-}"

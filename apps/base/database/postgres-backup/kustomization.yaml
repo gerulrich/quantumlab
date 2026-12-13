@@ -1,0 +1,15 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: database
+resources:
+  - cronjob-backup-pocketid.yaml
+  - cronjob-backup-radarr.yaml
+  - cronjob-backup-radarr-log.yaml
+  - cronjob-backup-sonarr.yaml
+  - cronjob-backup-sonarr-log.yaml
+  - cronjob-backup-prowlarr.yaml
+  - cronjob-backup-prowlarr-log.yaml
+  - cronjob-backup-seerr.yaml
+  - cronjob-backup-vaultwarden.yaml
+  - cronjob-backup-postgres-prune.yaml

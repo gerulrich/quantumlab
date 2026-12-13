@@ -1,0 +1,112 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup-sonarr-log
+  namespace: database
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "32 4 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          automountServiceAccountToken: false
+          initContainers:
+          - name: pg-dump
+            image: postgres:18-alpine
+            command:
+            - sh
+            - -c
+            - |
+              pg_dump \
+                --format=custom \
+                --host="${DB_HOST}" \
+                --port="${DB_PORT}" \
+                --username="${DB_USER}" \
+                --dbname="${DB_NAME}" \
+                --schema='public' \
+                --exclude-table='pg_*' \
+                --exclude-table-data='pg_*' \
+                --no-privileges \
+                --no-owner \
+                --verbose \
+                --file=/data/postgres.dump
+            env:
+            - name: DB_HOST
+              value: postgres-production-rw.database.svc.cluster.local
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-credentials
+                  key: username
+                  optional: false
+            - name: DB_NAME
+              value: sonarr_log
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-credentials
+                  key: password
+                  optional: false
+            volumeMounts:
+            - name: backupdata
+              mountPath: /data
+          containers:
+          - name: restic
+            image: restic/restic:0.20.0
+            workingDir: /data
+            args:
+            - backup
+            - --host
+            - postgres-sonarr_log
+            - --compression
+            - max
+            - -o
+            - s3.region=$(OCI_REGION)
+            - -o
+            - s3.bucket-lookup=path
+            - .
+            env:
+            - name: AWS_ENDPOINTS
+              valueFrom:
+                secretKeyRef:
+                  name: oci-bucket-secret
+                  key: AWS_ENDPOINTS
+                  optional: false
+            - name: RESTIC_REPOSITORY
+              value: s3:$(AWS_ENDPOINTS)/homelab-backups/postgres
+            - name: RESTIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-backup-s3-keys
+                  key: resticKey
+                  optional: false
+            - name: OCI_REGION
+              valueFrom:
+                secretKeyRef:
+                  name: oci-bucket-secret
+                  key: AWS_REGION
+                  optional: false
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: oci-bucket-secret
+                  key: AWS_ACCESS_KEY_ID
+                  optional: false
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: oci-bucket-secret
+                  key: AWS_SECRET_ACCESS_KEY
+                  optional: false
+            volumeMounts:
+            - name: backupdata
+              mountPath: /data
+              readOnly: true
+          volumes:
+          - name: backupdata
+            emptyDir: {}
+          restartPolicy: OnFailure

@@ -21,10 +21,10 @@ spec:
             - |
               pg_dump \
                 --format=custom \
-                --host="${DB_HOST}" \
-                --port="${DB_PORT}" \
-                --username="${DB_USER}" \
-                --dbname="${DB_NAME}" \
+                --host="$DB_HOST" \
+                --port="$DB_PORT" \
+                --username="$DB_USER" \
+                --dbname="$DB_NAME" \
                 --schema='public' \
                 --exclude-table='pg_*' \
                 --exclude-table-data='pg_*' \

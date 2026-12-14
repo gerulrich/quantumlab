@@ -21,6 +21,7 @@ spec:
   - "hubble.lan.${DOMAIN}"
   - "plex.lan.${DOMAIN}"
   - "music.lan.${DOMAIN}"
+  - "maintainerr.lan.${DOMAIN}"
   rules:
   - matches:
     - path:
@@ -52,6 +53,7 @@ spec:
   - "hubble.lan.${DOMAIN}"
   - "plex.lan.${DOMAIN}"
   - "music.lan.${DOMAIN}"
+  - "maintainerr.lan.${DOMAIN}"
   rules:
   - matches:
     - path:

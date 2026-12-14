@@ -96,6 +96,14 @@ data:
             - oauth2-proxy
           service: prowlarr
 
+        maintainerr:
+          rule: "Host(`maintainerr.lan.${DOMAIN}`)"
+          entryPoints:
+            - web
+          middlewares:
+            - oauth2-proxy
+          service: maintainerr
+
         transmission:
           rule: "Host(`transmission.lan.${DOMAIN}`)"
           entryPoints:
@@ -165,6 +173,11 @@ data:
           loadBalancer:
             servers:
               - url: "http://prowlarr.arr-stack.svc.cluster.local:9696"
+
+        maintainerr:
+          loadBalancer:
+            servers:
+              - url: "http://maintainerr.arr-stack.svc.cluster.local:6246"
 
         transmission:
           loadBalancer:

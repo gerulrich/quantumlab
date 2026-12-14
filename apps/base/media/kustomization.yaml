@@ -8,5 +8,6 @@ resources:
   - sonarr
   - prowlarr
   - seerr
+  - maintainerr
   - transmission
   - tautulli

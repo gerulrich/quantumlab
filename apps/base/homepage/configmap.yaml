@@ -84,6 +84,11 @@ data:
             url: http://prowlarr.arr-stack.svc.cluster.local:9696
             key: __PROWLARR_API_KEY__
 
+      - Maintainerr:
+          icon: maintainerr.png
+          href: https://maintainerr.lan.${DOMAIN}
+          description: Media library maintenance
+
       - Transmission:
           icon: transmission.png
           href: https://transmission.lan.${DOMAIN}

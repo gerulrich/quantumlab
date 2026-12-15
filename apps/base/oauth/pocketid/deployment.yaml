@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: pocketid
-          image: ghcr.io/pocket-id/pocket-id:v3.0.0
+          image: ghcr.io/pocket-id/pocket-id:v3.1.0
           envFrom:
             - secretRef:
                 name: oci-bucket-secret

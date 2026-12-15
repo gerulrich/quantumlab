@@ -29,6 +29,11 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
+      "matchRegistryUrls": ["https://ghcr.io"],
+      "minimumReleaseAge": "0 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "matchManagers": ["dockerfile", "docker-compose"],
       "addLabels": ["manager:docker"]
     },

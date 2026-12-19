@@ -22,14 +22,7 @@
       "minimumReleaseAge": "1 day"
     },
     {
-      "matchRegistryUrls": [
-        "https://ghcr.io",
-        "https://github.com"
-      ],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
-    },
-    {
-      "matchRegistryUrls": ["https://ghcr.io"],
+      "matchRegistryUrls": ["https://ghcr.io", "https://github.com"],
       "minimumReleaseAge": "0 days",
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
